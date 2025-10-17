@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Do you love me?</title>
+  <style>
+    :root{--yes-size:20px}
+    body{font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:linear-gradient(135deg,#ffb6c1,#ff69b4,#ff1493);color:#fff;overflow:hidden;transition:background 1s ease}
+    .card{background:rgba(255,255,255,0.15);padding:40px;border-radius:20px;box-shadow:0 10px 30px rgba(255,20,147,0.3);text-align:center;min-width:340px;z-index:1;position:relative}
+    h1{margin:0 0 8px;font-size:26px;color:#fff}
+    p{margin:0 0 24px;color:#ffe4f1}
+    .buttons{display:flex;gap:20px;justify-content:center}
+    button{cursor:pointer;padding:12px 24px;border-radius:10px;border:2px solid rgba(255,255,255,0.2);background:transparent;color:inherit;font-weight:700;transition:transform .2s ease,font-size .2s ease,background .2s ease}
+    #yes{font-size:var(--yes-size);background:linear-gradient(90deg,#ff69b4,#ff1493);border:none;color:white;box-shadow:0 0 20px rgba(255,105,180,0.6)}
+    #no{background:transparent;color:#fff}
+    .floating{position:relative;transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--rot,0))}
+    .small-note{font-size:13px;color:#ffdce6;margin-top:16px}
+    footer{margin-top:14px;font-size:12px;color:#ffdce6}
+    .flower{position:absolute;width:50px;height:50px;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Flat_flowers.svg/1024px-Flat_flowers.svg.png') center/contain no-repeat;opacity:0;animation:fallDown 6s linear forwards}
+    @keyframes fallDown{0%{transform:translateY(-50px) scale(0.5) rotate(0);opacity:1}100%{transform:translateY(100vh) scale(1.2) rotate(360deg);opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Do you love me? 💖</h1>
+    <p>There’s only one answer your heart wants to pick!</p>
+    <div class="buttons">
+      <button id="yes">Yes 💘</button>
+      <button id="no" class="floating">No 😅</button>
+    </div>
+    <div class="small-note">(Please don't leave me..:3)</div>
+    <footer>Made with 💕 — you can close this any time.</footer>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+
+    let yesSize = 18;
+    let noClicks = 0;
+
+    function updateYesSize() {
+      document.documentElement.style.setProperty('--yes-size', yesSize + 'px');
+      yesBtn.style.padding = Math.round(12 + yesSize/6) + 'px ' + Math.round(20 + yesSize/8) + 'px';
+    }
+
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.top = -50 + 'px';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 6000);
+    }
+
+    yesBtn.addEventListener('click', () => {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createFlower, i * 200);
+      }
+      // redirect to love page after a short delay
+      setTimeout(() => {
+        window.location.href = "love.html";
+      }, 2000);
+    });
+
+    noBtn.addEventListener('click', () => {
+      noClicks += 1;
+      yesSize += Math.round(4 + Math.log(noClicks + 1) * 6);
+      updateYesSize();
+
+      const tx = (Math.random() - 0.5) * 140 + 'px';
+      const ty = (Math.random() - 0.5) * 40 + 'px';
+      const rot = (Math.random() - 0.5) * 30 + 'deg';
+      noBtn.style.setProperty('--tx', tx);
+      noBtn.style.setProperty('--ty', ty);
+      noBtn.style.setProperty('--rot', rot);
+
+      setTimeout(() => {
+        noBtn.style.setProperty('--tx', '0');
+        noBtn.style.setProperty('--ty', '0');
+        noBtn.style.setProperty('--rot', '0');
+      }, 700);
+
+      if (noClicks === 40) {
+        window.location.href = "angry.html";
+      }
+    });
+
+    updateYesSize();
+  </script>
+</body>
+</html>
